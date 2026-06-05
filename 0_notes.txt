@@ -264,3 +264,320 @@ Functions in python are defined using the block keyword "def", followed with the
 def my_function():
     print("Hello From My Function!")
 
+Objects are an encapsulation of variables and functions into a single entity.
+Objects get their variables and functions from classes.
+Classes are essentially a template to create your objects.
+
+
+class MyClass:
+    variable = "blah"
+
+    def function(self):
+        print("This is a message inside the class.")
+
+myobjectx = MyClass()
+
+Now the variable "myobjectx" holds an object of the class "MyClass" that contains the variable and the function defined within the class called "MyClass".
+
+
+class MyClass:
+    variable = "blah"
+
+    def function(self):
+        print("This is a message inside the class.")
+
+myobjectx = MyClass()
+myobjecty = MyClass()
+
+myobjecty.variable = "yackity"
+
+# Then print out both values
+print(myobjectx.variable)
+print(myobjecty.variable)
+
+OUPUT:
+blah
+yackity
+
+The __init__() function, is a special function that is called when the class is being initiated. It's used for assigning values in a class.
+class NumberHolder:
+
+   def __init__(self, number):
+       self.number = number
+
+   def returnNumber(self):
+       return self.number
+
+var = NumberHolder(7)
+print(var.returnNumber()) #Prints '7'
+
+
+# define the Vehicle class
+class Vehicle:
+    name = ""
+    kind = "car"
+    color = ""
+    value = 100.00
+    def description(self):
+        desc_str = "%s is a %s %s worth $%.2f." % (self.name, self.color, self.kind, self.value)
+        return desc_str
+# your code goes here
+
+car1 = Vehicle()
+car2 = Vehicle()
+
+car1.color = "red"
+car1.kind = "convertible"
+car1.value = 60000.00
+car1.name = "Fer"
+
+car2.color = "blue"
+car2.kind = "van"
+car2.value = 10000.00
+car2.name = "Jump"
+
+# test code
+print(car1.description())
+print(car2.description())
+
+OUTPUT:
+Fer is a red convertible worth $60000.00.
+Jump is a blue van worth $10000.00.
+
+A dictionary is a data type similar to arrays, but works with keys and values instead of indexes.
+Each value stored in a dictionary can be accessed using a key, which is any type of object (a string, a number, a list, etc.) instead of using its index to address it.
+
+phonebook = {}
+phonebook["John"] = 938477566
+phonebook["Jack"] = 938377264
+phonebook["Jill"] = 947662781
+print(phonebook)
+
+OUTPUT:
+{'John': 938477566, 'Jill': 947662781, 'Jack': 938377264}
+
+phonebook = {
+    "John" : 938477566,
+    "Jack" : 938377264,
+    "Jill" : 947662781
+}
+print(phonebook)
+
+OUTPUT:
+{'Jill': 947662781, 'Jack': 938377264, 'John': 938477566}
+
+
+phonebook = {"John" : 938477566,"Jack" : 938377264,"Jill" : 947662781}
+print(phonebook.items())
+
+OUTPUT:
+dict_items([('John', 938477566), ('Jill', 947662781), ('Jack', 938377264)])
+
+phonebook = {"John" : 938477566,"Jack" : 938377264,"Jill" : 947662781}
+for name, number in phonebook.items():
+    print("Phone number of %s is %d" % (name, number))
+
+OUTPUT:
+Phone number of Jill is 947662781
+Phone number of John is 938477566
+Phone number of Jack is 938377264
+
+To remove a specified index, use either one of the following notations:
+phonebook = {
+   "John" : 938477566,
+   "Jack" : 938377264,
+   "Jill" : 947662781
+}
+del phonebook["John"]
+
+or
+
+phonebook = {
+   "John" : 938477566,
+   "Jack" : 938377264,
+   "Jill" : 947662781
+}
+phonebook.pop("John")
+
+A module is a piece of software that has a specific functionality.
+For example, when building a ping pong game, one module may be responsible for the game logic, and another module draws the game on the screen.
+Each module consists of a different file, which may be edited separately.
+
+Modules in Python are just Python files with a .py extension.
+Modules are imported from other modules using the import command.
+
+
+When the import draw directive runs, the Python interpreter looks for a file in the directory in which the script was executed with the module name and a .py suffix. In this case it will look for draw.py. If it is found, it will be imported. If it's not found, it will continue looking for built-in modules.
+
+You may have noticed that when importing a module, a .pyc file is created. This is a compiled Python file. Python compiles files into Python bytecode so that it won't have to parse the files each time modules are loaded. If a .pyc file exists, it gets loaded instead of the .py file.
+
+A namespace is basically a container that maps names to objects.
+
+
+When you import a module for the first time, Python:
+
+Loads the file
+Executes all code inside it
+Stores it in memory
+
+After that, importing the same module again does not rerun the code.
+
+Python simply reuses the already loaded module.
+
+A singleton means only one shared instance exists. So the module behaves like one shared object.
+
+Example:
+
+# settings.py
+
+theme = "dark"
+
+File 1:
+
+import settings
+settings.theme = "light"
+
+File 2:
+
+import settings
+print(settings.theme)
+
+OUTPUT:
+light
+
+Why did File 2 see "light"?
+Because both files are using the same loaded module object in memory.
+
+PYTHONPATH=/foo python game.py
+This is a terminal command, not Python code.
+It means:
+Before running game.py, add /foo to Python's module search locations.
+
+
+Suppose:
+/foo/mymodule.py
+and:
+/home/game.py
+
+Inside game.py:
+import mymodule
+print("Game started")
+
+Normally this would fail because Python cannot find:
+mymodule.py
+
+But if you run:
+PYTHONPATH=/foo python game.py
+
+then Python also checks:
+/foo
+
+and successfully imports the module.
+
+Think of PYTHONPATH as:
+Extra folders Python should search for modules.
+
+Using sys.path.append()
+Instead of using terminal commands, you can modify the search path inside Python itself.
+
+Example:
+import sys
+sys.path.append("/foo")
+import mymodule
+
+What happens here:
+Step 1
+Python imports the sys module.
+sys contains system-related settings.
+
+Step 2
+sys.path.append("/foo")
+adds /foo to Python's internal module search list.
+
+Step 3
+Now Python can find modules inside /foo.
+
+So:
+import mymodule
+works successfully.
+
+Two very important functions come in handy when exploring modules in Python - the dir and help functions.
+
+We can look for which functions are implemented in each module by using the dir function
+
+When we find the function in the module we want to use, we can read more about it with the help function, using the Python interpreter
+
+
+A package in Python is simply a folder that contains Python modules. It helps organize large projects.
+
+Example Structure
+Suppose we create this:
+
+foo/
+    __init__.py
+    bar.py
+
+Here:
+foo → package
+bar.py → module inside the package
+
+__init__.py → special file telling Python:
+"This directory is a package."
+
+Importing from a package
+
+Suppose:
+foo/
+    __init__.py
+    bar.py
+
+Inside bar.py:
+def hello():
+    print("Hello from bar")
+
+Now another file:
+main.py
+can do:
+from foo import bar
+bar.hello()
+
+OUTPUT:
+Hello from bar
+
+Modern Python versions can sometimes work without __init__.py using "namespace packages".
+
+The __init__.py file can also decide which modules the package exports as the API, while keeping other modules internal, by overriding the __all__ variable like so:
+__init__.py:
+__all__ = ["bar"]
+
+Modern way to indicate "internal"
+
+Python developers now commonly use:
+Leading underscore _
+
+Example:
+_internal.py
+
+or:
+def _helper():
+
+The underscore means:
+“This is internal/private. Don't use it directly.”
+
+
+Taking multiple inputs from one line
+a, b = map(int, input().split())
+
+
+.format() method
+name = "John"
+age = 25
+
+print("My name is {} and I am {} years old".format(name, age))
+
+OUTPUT:
+My name is John and I am 25 years old
+
+Modern Python way (f-strings):
+print(f"Hello, my name is {name}, I am {age} years old, and I am from {country}.")
+
