@@ -581,3 +581,163 @@ My name is John and I am 25 years old
 Modern Python way (f-strings):
 print(f"Hello, my name is {name}, I am {age} years old, and I am from {country}.")
 
+
+def test():
+    yield 1
+    yield 2
+    yield 3
+
+for x in test():
+    print(x)
+
+OUTPUT:
+1
+2
+3
+
+Normal functions:
+return
+→ terminate completely
+
+Generators:
+yield
+→ pause execution
+and later continue from the same place.
+
+Step-by-step execution
+
+Generator:
+
+def test():
+    print("A")
+    yield 1
+
+    print("B")
+    yield 2
+
+    print("C")
+    yield 3
+
+Loop:
+
+for x in test():
+    print(x)
+First iteration
+
+Generator starts:
+print("A")
+
+OUTPUT:
+A
+
+Then:
+yield 1
+
+returns:
+1
+
+Loop prints:
+1
+
+Generator PAUSES here.
+
+Second iteration
+
+Generator resumes AFTER previous yield:
+print("B")
+
+OUTPUT:
+B
+
+Then:
+yield 2
+
+Loop prints:
+2
+
+Generator pauses again.
+
+Third iteration
+
+Resumes again:
+print("C")
+yield 3
+
+OUTPUT:
+C
+3
+
+List comprehension structure:
+[
+    OUTPUT_EXPRESSION
+    for ITEM in ITERABLE
+    if CONDITION
+]
+
+A lambda function is:
+lambda PARAMETERS : RETURN_VALUE
+
+lambda x: x * x
+“Take x and return x * x”
+
+
+IMPORTANT:
+def test(a, *args, **kwargs): 
+    print(a) 
+    print(args) 
+    print(kwargs) 
+    
+test(1,2,3,name="John",4,age=25)
+
+This:
+
+test(1,2,3,name="John",4,age=25)
+
+will give an error before the function even runs.
+
+Because in Python:
+Positional arguments must come BEFORE keyword arguments
+
+Python expects:
+
+function(
+    positional,
+    positional,
+    keyword=value,
+    keyword=value
+)
+
+NOT:
+
+function(
+    positional,
+    keyword=value,
+    positional
+)
+
+*args means: “Collect EXTRA positional arguments into a tuple.”
+
+args is just a normal variable name.
+Could write:
+def foo(*banana):
+But convention is args.
+
+**kwargs Means: “Collect EXTRA keyword arguments into a dictionary.”
+
+
+def test(a, *args, **kwargs):
+    print(a)
+    print(args)
+    print(kwargs)
+
+Call:
+test(1,2,3,4,name="John",age=25)
+
+Result:
+a = 1
+
+args = (2,3,4)
+kwargs = {
+    "name": "John",
+    "age": 25
+}
