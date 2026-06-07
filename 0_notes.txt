@@ -741,3 +741,1447 @@ kwargs = {
     "name": "John",
     "age": 25
 }
+
+Python provides regex support through:
+import re
+re = regular expression module.
+
+import re
+print(re.search("cat", "My cat is cute"))
+
+OUTPUT:
+<re.Match object>
+
+If pattern is not found:
+print(re.search("dog", "My cat is cute"))
+
+OUTPUT:
+None
+
+
+RAW STRINGS r""
+
+Regex patterns are usually written using raw strings.
+r"\n"
+This prevents Python from treating backslashes specially.
+
+Without raw string:
+"\n"
+means newline.
+
+With raw string:
+r"\n"
+means actual characters:
+\ and n
+
+Raw strings only affect Python string parsing.
+Regex rules still remain active.
+
+DOT .
+. means ANY single character except newline.
+
+Regex:
+r"a.c"
+
+Matches:
+abc
+axc
+a7c
+
+Does NOT match:
+ac
+
+because one character must exist between a and c.
+
+ESCAPING SPECIAL CHARACTERS
+Some regex symbols have special meanings.
+To match them literally, use backslash
+Regex:
+r"\."
+
+means actual dot .
+Example:
+r"google\.com"
+
+Matches:
+google.com
+
+Without escaping:
+r"google.com"
+
+would also match:
+googleXcom
+google-com
+
+because . means any character.
+
+SQUARE BRACKETS []
+[] creates a CHARACTER SET.
+It matches ONE character from the given options.
+
+Regex:
+r"[abc]"
+
+Matches:
+a
+b
+c
+
+IMPORTANT DIFFERENCE
+[cat]
+means:
+c OR a OR t
+(single characters)
+
+(cat)
+means:
+a GROUP containing the pattern "cat"
+
+PARENTHESES ()
+() creates GROUPS.
+
+Regex:
+r"(cat|dog)"
+
+Matches:
+cat
+dog
+
+STAR *
+means:
+0 or more repetitions
+
+Regex:
+r"ab*"
+
+Matches:
+a
+ab
+abb
+abbb
+
+PLUS +
+means:
+1 or more repetitions
+
+Regex:
+r"ab+"
+
+Matches:
+ab
+abb
+abbb
+
+Does NOT match:
+a
+
+
+QUESTION MARK ?
+? has TWO meanings.
+
+OPTIONAL
+Regex:
+r"colou?r"
+
+Matches:
+color
+colour
+
+because u is optional.
+
+UNGREEDY / NON-GREEDY
+Regex is greedy by default.
+
+Greedy means:
+match as MUCH as possible.
+
+Example:
+"<h1>Hello</h1>"
+
+Regex:
+r"<.*>"
+
+Greedy matching causes .* to consume as much text as possible.
+<h1>Hello</h1>
+
+UNGREEDY
+Match as LITTLE as possible.
+
+Regex:
+r"<.*?>"
+
+Matches:
+<h1>
+
+because .*? stops as soon as possible.
+
+
+CARET ^
+^ means START OF LINE.
+
+Regex:
+r"^Hello"
+
+Matches:
+Hello world
+
+Does NOT match:
+Say Hello
+
+
+DOLLAR $
+$ means END OF LINE.
+
+Regex:
+r"world$"
+
+Matches:
+Hello world
+
+Does NOT match:
+world hello
+
+Why use re.compile()?
+Because if you use the same regex many times:
+re.search(...)
+re.search(...)
+re.search(...)
+
+Python would repeatedly process the regex again and again.
+re.compile() does preprocessing once.
+
+Example:
+import re
+pattern = re.compile(r"\d+")
+
+print(pattern.search("Age 25"))
+print(pattern.search("Price 500"))
+print(pattern.search("Year 2026"))
+
+Same regex reused repeatedly.
+
+
+EXAMPLE OF AN EXCEPTION
+print(a)
+
+ERROR:
+NameError: name 'a' is not defined
+
+Reason:
+Variable a does not exist.
+
+WHY EXCEPTION HANDLING IS USED
+Sometimes we do not want the entire program to crash.
+
+Instead:
+handle the error
+show custom message
+continue program execution
+
+Python uses:
+try-except
+
+try:
+    print(a)
+
+except NameError:
+    print("Variable does not exist")
+
+OUTPUT:
+Variable does not exist
+
+INDEXERROR EXAMPLE
+numbers = [1, 2, 3]
+
+try:
+    print(numbers[10])
+except IndexError:
+    print("Invalid index")
+
+OUTPUT:
+Invalid index
+
+Reason:
+List index 10 does not exist.
+
+HOW TO KNOW WHICH EXCEPTION OCCURRED
+Read Python error message.
+
+Example:
+print(a)
+
+ERROR:
+NameError: name 'a' is not defined
+
+Exception type:
+NameError
+
+USING GENERIC EXCEPTION HANDLING
+try:
+    risky code
+except Exception as e:
+    print(type(e))
+    print(e)
+
+Meaning:
+catches almost all exceptions
+stores error object inside variable e
+
+
+Sets
+Sets are lists with no duplicate entries. 
+
+print(set("my name is Eric and Eric is my name".split()))
+
+OUTPUT:
+{'my', 'and', 'Eric', 'is', 'name'}
+
+a = set(["Jake", "Jake", "Eric"])
+print(a)
+b = set(["John", "Jill"])
+print(b)
+
+OUTPUT:
+{'Eric', 'Jake'}
+{'John', 'Jill'}
+
+To find out which members attended both events, you may use the "intersection" method:
+
+a = set(["Jake", "John", "Eric"])
+b = set(["John", "Jill"])
+
+print(a.intersection(b))
+print(b.intersection(a))
+
+OUTPUT:
+{'John'}
+{'John'}
+
+To find out which members attended only one of the events, use the "symmetric_difference" method:
+a = set(["Jake", "John", "Eric"])
+b = set(["John", "Jill"])
+
+print(a.symmetric_difference(b))
+print(b.symmetric_difference(a))
+
+OUTPUT:
+{'Jill', 'Eric', 'Jake'}
+{'Jill', 'Eric', 'Jake'}
+
+
+To find out which members attended only one event and not the other, use the "difference" method:
+a = set(["Jake", "John", "Eric"])
+b = set(["John", "Jill"])
+
+print(a.difference(b))
+print(b.difference(a))
+
+OUTPUT:
+{'Eric', 'Jake'}
+{'Jill'}
+
+
+To receive a list of all participants, use the "union" method:
+a = set(["Jake", "John", "Eric"])
+b = set(["John", "Jill"])
+
+print(a.union(b))
+
+OUTPUT:
+{'John', 'Jake', 'Eric', 'Jill'}
+
+
+Serialization means: Converting data into a format that can be stored or transferred.
+
+And deserialization means: Converting it back into usable Python objects.
+
+
+Why Serialization Exists
+Suppose you have Python data:
+data = {
+    "name": "John",
+    "age": 25
+}
+
+This exists only inside Python memory.
+But what if you want to:
+save to file
+send over internet
+send to another program
+store in database
+?
+
+Python objects themselves cannot be directly transferred everywhere.
+So we convert them into a standard format like:
+JSON
+
+What is JSON?
+JSON stands for:
+JavaScript Object Notation
+It is just a text format for storing data.
+
+
+Important Difference
+Python dictionary
+{
+    "name": "John"
+}
+
+is an actual Python object.
+
+JSON
+'{"name": "John"}'
+
+is just a STRING.
+
+json Module
+Python provides:
+import json
+for JSON conversion.
+
+Serialization = dumps()
+dumps() means:
+Convert Python object → JSON string
+
+
+Example
+import json
+data = [1, 2, 3]
+json_string = json.dumps(data)
+print(json_string)
+
+OUTPUT:
+[1, 2, 3]
+
+Important
+Output LOOKS like list, but actually:
+type(json_string)
+is:
+str
+
+because JSON is text.
+
+Deserialization = loads()
+
+loads() means:
+Convert JSON string → Python object
+
+Example
+import json
+
+json_string = '[1, 2, 3]'
+data = json.loads(json_string)
+print(data)
+
+OUTPUT:
+[1, 2, 3]
+
+Now:
+type(data)
+
+becomes:
+list
+
+
+Partial functions are functions where some arguments are already fixed beforehand. You create a new simpler function from an existing function.
+
+Problem
+Suppose you often multiply by 2:
+
+multiply(2, 5)
+multiply(2, 10)
+multiply(2, 20)
+
+Writing:
+2
+again and again becomes repetitive.
+
+Solution: Partial Function
+You can permanently fix one argument.
+
+Example:
+from functools import partial
+
+def multiply(x, y):
+    return x * y
+
+dbl = partial(multiply, 2)
+What happened here?
+partial(multiply, 2)
+means:
+Create a new function where x is always 2.
+
+So:
+dbl
+becomes similar to:
+def dbl(y):
+    return multiply(2, y)
+
+Now usage becomes:
+print(dbl(4))
+
+Internally Python does:
+multiply(2, 4)
+
+OUTPUT:
+8
+
+"default values start replacing variables from the left"
+Because partial fills arguments left-to-right.
+
+Suppose:
+def power(base, exponent):
+    return base ** exponent
+
+Create square function:
+square = partial(power, exponent=2)
+
+Now:
+square(5)
+
+means:
+power(5, 2)
+
+OUTPUT:
+25
+
+
+
+
+1. type()
+Tells the datatype of an object.
+
+Example:
+x = 5
+print(type(x))
+
+OUTPUT:
+<class 'int'>
+
+Another example:
+name = "John"
+print(type(name))
+
+OUTPUT:
+<class 'str'>
+
+2. dir()
+Shows all attributes and methods of an object.
+
+Example:
+print(dir("hello"))
+
+OUTPUT (shortened):
+['capitalize', 'lower', 'upper', 'split', ...]
+
+These are methods available for strings.
+
+Useful when you do not know:
+what operations object supports
+
+3. help()
+Shows documentation/help for object.
+
+Example:
+help(str.upper)
+
+Shows:
+what function does
+parameters
+usage
+
+Another example:
+help(list)
+
+Shows documentation for lists.
+
+4. hasattr()
+Checks whether object has specific attribute.
+
+Syntax:
+hasattr(object, "attribute_name")
+
+Example:
+text = "hello"
+print(hasattr(text, "upper"))
+
+OUTPUT:
+True
+
+because strings have:
+.upper()
+method.
+
+Another example:
+print(hasattr(text, "dance"))
+
+OUTPUT:
+False
+
+5. id()
+Returns unique memory identity of object.
+Example:
+x = 5
+
+print(id(x))
+
+OUTPUT:
+140234234234
+
+(number varies)
+
+Think of it like:
+memory address
+internal identity
+
+Important
+If two variables reference same object:
+
+a = [1,2]
+b = a
+
+print(id(a))
+print(id(b))
+
+Both IDs same.
+
+Meaning:
+both point to same object.
+
+6. repr()
+Returns detailed string representation of object.
+
+Example:
+x = "hello"
+print(repr(x))
+
+OUTPUT:
+'hello'
+
+Notice quotes included.
+
+Difference:
+print(str(x))
+
+OUTPUT:
+hello
+
+repr() is more developer-oriented.
+
+7. callable()
+Checks whether object can be called like function.
+
+Example:
+def test():
+    pass
+
+print(callable(test))
+
+OUTPUT:
+True
+
+because functions are callable.
+
+Another example:
+x = 5
+print(callable(x))
+
+OUTPUT:
+False
+
+because integers cannot be called.
+
+8. isinstance()
+Checks whether object belongs to certain class/type.
+
+Example:
+x = 5
+print(isinstance(x, int))
+
+OUTPUT:
+True
+
+Another example:
+print(isinstance("hello", str))
+
+OUTPUT:
+True
+
+Useful for datatype checking.
+
+Difference Between type() and isinstance()
+type()
+Returns actual type.
+
+type(x)
+
+isinstance()
+Checks membership.
+
+isinstance(x, int)
+
+Usually preferred in real projects.
+
+9. issubclass()
+Checks inheritance relationship between classes.
+
+Example:
+class Animal:
+    pass
+
+class Dog(Animal):
+    pass
+
+print(issubclass(Dog, Animal))
+
+OUTPUT:
+True
+
+because Dog inherits Animal.
+
+10. __doc__
+Returns documentation string.
+
+Example:
+def greet():
+    """This function says hello"""
+    pass
+
+print(greet.__doc__)
+
+OUTPUT:
+This function says hello
+
+These triple-quoted descriptions are called:
+docstrings
+
+11. __name__
+Returns name of function/class/module.
+
+Example:
+def greet():
+    pass
+
+print(greet.__name__)
+
+OUTPUT:
+greet
+
+Very commonly used in frameworks.
+
+
+
+Step 1 — Nested Functions
+A nested function means:
+A function inside another function.
+
+Example:
+def outer():
+    def inner():
+        print("Hello")
+    inner()
+outer()
+
+OUTPUT:
+Hello
+
+Important Observation
+inner() exists INSIDE:
+outer()
+
+Step 2 — Inner Function Accessing Outer Variables
+Example:
+def outer():
+    message = "Hello World"
+    def inner():
+        print(message)
+    inner()
+outer()
+
+OUTPUT:
+Hello World
+
+Why does this work?
+Because nested functions can access variables from enclosing scope.
+
+Here:
+message
+belongs to outer function.
+But inner function can still use it.
+
+This is called:
+lexical scoping
+
+or:
+
+enclosing scope access
+
+Step 3 — Readonly Behavior
+By default:
+Nested functions can READ outer variables.
+
+But cannot modify them directly.
+
+Example
+def outer():
+    number = 3
+
+    def inner():
+        number = 9
+        print(number)
+
+    inner()
+
+    print(number)
+
+outer()
+
+OUTPUT:
+9
+3
+
+Why?
+Because:
+number = 9
+inside inner function creates NEW local variable.
+It does NOT modify outer variable.
+
+Step 4 — nonlocal
+To modify outer function variable:
+Use:
+nonlocal
+
+Example
+def outer():
+    number = 3
+
+    def inner():
+        nonlocal number
+        number = 9
+    inner()
+    print(number)
+outer()
+
+OUTPUT:
+9
+
+Meaning of nonlocal
+nonlocal number
+
+means:
+“Use the variable from enclosing function scope, not create local variable.”
+
+Step 5 — Functions Are Objects
+Very important Python concept:
+Functions themselves are objects.
+
+Meaning:
+stored in variables
+passed as arguments
+returned from functions
+
+Example
+def greet():
+    print("Hello")
+
+x = greet
+x()
+
+OUTPUT:
+Hello
+
+because:
+x
+now references function object.
+
+Step 6 — Returning Nested Function
+Now comes closure concept.
+
+Example:
+def outer():
+    message = "Hello"
+    def inner():
+        print(message)
+    return inner
+
+Notice:
+return inner
+
+NOT:
+return inner()
+
+We are returning FUNCTION OBJECT itself.
+
+Using It
+func = outer()
+
+func()
+
+OUTPUT:
+Hello
+VERY Important Question
+
+By the time:
+func()
+
+runs...
+the outer function already finished execution.
+
+So why does:
+message
+
+still exist?
+
+THIS is Closure
+
+The inner function REMEMBERS variables from enclosing scope even after outer function finished.
+
+Definition of Closure
+A closure is:
+A function that remembers variables from its enclosing scope even after that scope no longer exists.
+
+Visual Understanding
+Step 1
+outer()
+runs.
+
+Creates:
+message = "Hello"
+
+Step 2
+Returns:
+inner function object
+
+Step 3
+Normally outer variables should disappear.
+BUT closure preserves:
+message
+inside returned function.
+
+Why Closures Are Useful
+Closures allow functions to carry hidden data.
+
+Without:
+globals
+classes
+
+Closure Example — Multiplier
+
+Step 1
+def multiplier(x):
+
+    def multiply(y):
+        return x * y
+
+    return multiply
+
+Understanding It
+Outer function:
+multiplier(x)
+
+stores value:
+x
+
+Inner function:
+multiply(y)
+
+uses remembered:
+x
+
+Creating Specialized Functions
+multiply_by_5 = multiplier(5)
+
+Now closure remembers:
+x = 5
+Usage
+print(multiply_by_5(10))
+
+Internally:
+5 * 10
+
+OUTPUT:
+50
+Another Closure
+multiply_by_4 = multiplier(4)
+
+print(multiply_by_4(3))
+
+OUTPUT:
+12
+Important Insight
+
+Each returned function carries its own remembered data.
+
+
+
+
+A decorator is just a function that takes another function and returns a modified function.
+
+Step 1 — Functions are Objects
+Python functions are objects.
+
+Example:
+def greet():
+    print("Hello")
+x = greet
+x()
+
+OUTPUT:
+Hello
+
+Meaning:
+functions can be stored in variables
+passed around
+returned
+
+This makes decorators possible.
+
+Step 2 — Function Taking Another Function
+
+Example:
+
+def decorator(old_function):
+    def new_function():
+        print("Before")
+        old_function()
+        print("After")
+    return new_function
+
+Understanding It
+Decorator receives:
+old_function
+
+Then creates:
+new_function
+
+which:
+adds extra behavior
+calls old function
+returns modified version
+
+Example Usage
+def greet():
+    print("Hello")
+greet = decorator(greet)
+greet()
+
+OUTPUT:
+Before
+Hello
+After
+
+What happened?
+Original:
+greet()
+was replaced with enhanced version.
+
+Step 3 — Decorator Syntax @
+Python provides cleaner syntax.
+This:
+@decorator
+def greet():
+    print("Hello")
+
+is EXACTLY equivalent to:
+def greet():
+    print("Hello")
+greet = decorator(greet)
+
+This is the MOST IMPORTANT decorator concept.
+
+Meaning of @decorator
+
+It means:
+Pass this function into decorator and replace it with returned function.
+
+Step 4 — Understanding the Repeater Example
+Decorator:
+def repeater(old_function):
+    def new_function(*args, **kwds):
+        old_function(*args, **kwds)
+        old_function(*args, **kwds)
+    return new_function
+
+What is happening?
+The decorator:
+receives original function
+creates wrapper function
+wrapper calls original twice
+Understanding *args and **kwds
+
+These allow wrapper to accept ANY arguments.
+*args
+captures positional arguments.
+
+Example:
+(1, 2, 3)
+**kwds
+
+captures keyword arguments.
+
+Example:
+name="John"
+
+Why needed?
+Because decorator should work with many kinds of functions.
+
+Without:
+*args, **kwds
+
+decorator would only support fixed arguments.
+
+Using Repeater
+@repeater
+def multiply(a, b):
+    print(a * b)
+
+multiply(2, 3)
+
+Internally becomes
+multiply = repeater(multiply)
+
+Execution Flow
+Calling:
+multiply(2,3)
+
+actually runs:
+new_function(2,3)
+
+which calls original twice.
+
+OUTPUT
+6
+6
+
+Decorators Can Modify Return Values
+
+Example:
+
+def double_out(old_function):
+    def new_function(*args, **kwds):
+        return 2 * old_function(*args, **kwds)
+    return new_function
+
+Example
+@double_out
+def add(a, b):
+    return a + b
+
+print(add(2,3))
+Internally
+
+Original:
+2 + 3 = 5
+
+Decorator changes result:
+2 * 5 = 10
+
+OUTPUT:
+10
+
+Decorators Can Modify Inputs
+
+Example:
+def double_input(old_function):
+    def new_function(arg):
+        return old_function(arg * 2)
+    return new_function
+
+Example Usage
+
+@double_input
+def square(x):
+    return x * x
+
+print(square(3))
+Internally
+
+Decorator changes:
+3 → 6
+
+Then:
+6 * 6
+
+OUTPUT:
+36
+
+Decorators Can Validate Inputs
+
+Example:
+def check(old_function):
+    def new_function(arg):
+        if arg < 0:
+            raise ValueError("Negative Argument")
+        return old_function(arg)
+    return new_function
+
+Example
+@check
+def square(x):
+    return x * x
+
+square(-5)
+
+ERROR:
+ValueError: Negative Argument
+
+Decorator added validation logic.
+
+
+Decorator with Arguments
+This is more advanced.
+
+Example:
+def multiply(multiplier):
+    def decorator(old_function):
+        def new_function(*args, **kwds):
+            return multiplier * old_function(*args, **kwds)
+        return new_function
+    return decorator
+
+Usage
+
+@multiply(3)
+def add(a, b):
+    return a + b
+
+print(add(2,3))
+
+Execution
+Original:
+2 + 3 = 5
+
+Decorator multiplies:
+3 * 5 = 15
+
+OUTPUT:
+15
+
+
+
+
+Function	Purpose
+map()	    Transform every item
+filter()	Keep only matching items
+reduce()	Combine everything into one value
+
+
+
+map() applies a function to EVERY element.
+
+Syntax
+map(function, iterable)
+
+Example Without map()
+numbers = [1,2,3]
+result = []
+for n in numbers:
+    result.append(n * 2)
+print(result)
+
+OUTPUT:
+[2, 4, 6]
+
+Same Using map()
+numbers = [1,2,3]
+result = list(map(lambda x: x * 2, numbers))
+print(result)
+OUTPUT:
+[2, 4, 6]
+
+Understanding
+For every element:
+x * 2
+runs.
+
+Important in Python 3
+map() returns:
+map object
+(generator-like object)
+So usually convert using:
+list(...)
+
+my_pets = ['alfred', 'tabitha']
+uppered = list(map(str.upper, my_pets))
+
+What happens internally?
+
+str.upper("alfred")
+str.upper("tabitha")
+
+Result:
+['ALFRED', 'TABITHA']
+
+IMPORTANT
+You pass FUNCTION itself:
+str.upper
+NOT:
+str.upper()
+because map() calls it for every element.
+
+MAP WITH MULTIPLE ITERABLES
+Very important concept.
+
+Example
+numbers = [1,2,3]
+powers = [2,3,4]
+result = list(map(pow, numbers, powers))
+
+print(result)
+Internally
+pow(1,2)
+pow(2,3)
+pow(3,4)
+
+OUTPUT:
+[1, 8, 81]
+
+Important Rule
+
+If function takes:
+2 arguments → need 2 iterables
+3 arguments → need 3 iterables
+MAP STOPS AT SHORTEST ITERABLE
+
+Example:
+a = [1,2,3,4]
+b = [10,20]
+result = list(map(lambda x,y: x+y, a, b))
+print(result)
+
+OUTPUT:
+[11, 22]
+
+Stops because second list ended.
+
+
+FILTER
+filter() keeps only elements where condition is TRUE.
+
+Syntax
+filter(function, iterable)
+
+Function must return:
+True
+False
+
+Example Without filter()
+numbers = [1,2,3,4,5]
+result = []
+
+for n in numbers:
+    if n % 2 == 0:
+        result.append(n)
+print(result)
+
+OUTPUT:
+[2, 4]
+
+Same Using filter()
+
+numbers = [1,2,3,4,5]
+result = list(filter(lambda x: x % 2 == 0, numbers))
+print(result)
+
+OUTPUT:
+[2, 4]
+
+Understanding
+Filter asks for each element:
+Should I keep this?
+
+If function returns:
+True → keep
+False → discard
+
+scores = [66, 90, 68, 59, 76]
+def is_A_student(score):
+    return score > 75
+result = list(filter(is_A_student, scores))
+
+OUTPUT:
+[90, 76]
+
+Palindrome Example
+words = ["madam", "hello", "level"]
+result = list(filter(lambda w: w == w[::-1], words))
+
+Understanding
+w[::-1]
+reverses string.
+So:
+"madam" == "madam"
+True.
+
+
+REDUCE
+reduce() combines iterable into ONE final value.
+
+Important
+
+Need import:
+from functools import reduce
+
+Syntax
+reduce(function, iterable)
+
+Function must take:
+TWO arguments
+
+Example
+from functools import reduce
+numbers = [1,2,3,4]
+result = reduce(lambda a,b: a+b, numbers)
+print(result)
+
+OUTPUT:
+10
+
+Step-by-Step Execution
+
+First iteration
+1 + 2 = 3
+Second iteration
+3 + 3 = 6
+(previous result + next item)
+Third iteration
+6 + 4 = 10
+
+FINAL RESULT:
+10
+
+Why called "reduce"?
+
+Because:
+many values
+
+become:
+one value
+
+Product Example
+
+from functools import reduce
+numbers = [1,2,3,4]
+result = reduce(lambda a,b: a*b, numbers)
+print(result)
+
+OUTPUT:
+24
+
+INITIAL VALUE
+Optional third parameter.
+Example:
+from functools import reduce
+numbers = [1,2,3]
+result = reduce(lambda a,b: a+b, numbers, 10)
+print(result)
+
+OUTPUT:
+16
+
+Why?
+Starts with:
+10 + 1 = 11
+11 + 2 = 13
+13 + 3 = 16
+
